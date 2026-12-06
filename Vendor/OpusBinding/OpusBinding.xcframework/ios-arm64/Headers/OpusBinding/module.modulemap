@@ -1,0 +1,6 @@
+module OpusBinding {
+    header "OggOpusReader.h"
+    header "TGDataItem.h"
+    header "TGOggOpusWriter.h"
+    export *
+}

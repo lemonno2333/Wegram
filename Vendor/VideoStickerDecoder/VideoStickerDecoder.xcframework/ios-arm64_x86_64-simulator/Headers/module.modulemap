@@ -1,0 +1,4 @@
+module VideoStickerDecoder {
+    header "VideoStickerDecoder.h"
+    export *
+}

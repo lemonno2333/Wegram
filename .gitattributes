@@ -1,0 +1,12 @@
+* text=auto
+*.sh text eol=lf
+*.swift text eol=lf
+*.md text eol=lf
+*.xcconfig text eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.a binary
+*.gz binary
+*.caf binary
+*.tgs binary

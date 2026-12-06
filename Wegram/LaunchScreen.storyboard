@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23501" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="earth-launch-controller">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23501"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <scene sceneID="earth-launch-scene">
+            <objects>
+                <viewController id="earth-launch-controller" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="earth-launch-root">
+                        <rect key="frame" x="0.0" y="0.0" width="402" height="874"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" image="WeChatLaunchEarth" translatesAutoresizingMaskIntoConstraints="NO" id="earth-launch-image">
+                                <rect key="frame" x="0.0" y="0.0" width="402" height="874"/>
+                            </imageView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="earth-launch-safe-area"/>
+                        <color key="backgroundColor" red="0.0" green="0.03921568627" blue="0.09411764706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="earth-launch-image" firstAttribute="top" secondItem="earth-launch-root" secondAttribute="top" id="earth-launch-top"/>
+                            <constraint firstItem="earth-launch-image" firstAttribute="leading" secondItem="earth-launch-root" secondAttribute="leading" id="earth-launch-leading"/>
+                            <constraint firstAttribute="trailing" secondItem="earth-launch-image" secondAttribute="trailing" id="earth-launch-trailing"/>
+                            <constraint firstAttribute="bottom" secondItem="earth-launch-image" secondAttribute="bottom" id="earth-launch-bottom"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="earth-launch-first-responder" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="WeChatLaunchEarth" width="1536" height="2048"/>
+    </resources>
+</document>

@@ -1,0 +1,12 @@
+// Shared identifiers for the app and its extensions. Override locally in Secrets.xcconfig.
+WEGRAM_BUNDLE_ID = org.example.wegram
+WEGRAM_APP_GROUP = group.$(WEGRAM_BUNDLE_ID)
+DEVELOPMENT_TEAM =
+
+// Telegram API credentials are supplied by the developer who builds the app.
+// Leave both values empty to require manual entry on the login screen.
+// For local builds, copy Secrets.example.xcconfig to Secrets.xcconfig and fill it in.
+WEGRAM_API_ID =
+WEGRAM_API_HASH =
+
+#include? "Secrets.xcconfig"

@@ -1,0 +1,35 @@
+# Developer credentials and signing material
+Config/Secrets.xcconfig
+Config/*.local.xcconfig
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.pfx
+*.mobileprovision
+*.provisionprofile
+*.keychain*
+*.pem
+*.key
+
+# Generated output and account/session data
+.DS_Store
+build/
+DerivedData/
+.build/
+.swiftpm/
+node_modules/
+xcuserdata/
+*.xcuserstate
+*.xcarchive/
+*.xcresult/
+*.ipa
+*.dSYM/
+*.log
+*.sqlite*
+*.db
+*.session
+tdlib/
+# Optional large static input; ordinary app builds use TgVoipDynamic instead.
+Vendor/TgVoip/

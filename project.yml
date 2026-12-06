@@ -1,0 +1,214 @@
+name: Wegram
+options:
+  bundleIdPrefix: org.example
+  deploymentTarget:
+    iOS: "17.0"
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    # App extensions must carry the same bundle versions as the app to install.
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+packages:
+  RLottieKit:
+    path: Vendor/RLottieKit
+  TDLibFramework:
+    url: https://github.com/Swiftgram/TDLibFramework
+    revision: 7319af5d6c239bbb8e04bb30be8eb7bc1a5b70a2
+  RecaptchaEnterprise:
+    url: https://github.com/GoogleCloudPlatform/recaptcha-enterprise-mobile-sdk
+    exactVersion: 18.9.1
+targets:
+  Wegram:
+    type: application
+    platform: iOS
+    info:
+      path: Wegram/Info.plist
+      properties:
+        ITSAppUsesNonExemptEncryption: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        "UISupportedInterfaceOrientations~ipad":
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIBackgroundModes:
+          - remote-notification
+          - audio
+        # Communication notifications (chat avatar in system banners).
+        NSUserActivityTypes:
+          - INSendMessageIntent
+        WegramAPIID: "$(WEGRAM_API_ID)"
+        WegramAPIHash: "$(WEGRAM_API_HASH)"
+        WegramAppGroup: "$(WEGRAM_APP_GROUP)"
+        CFBundleURLTypes:
+          - CFBundleURLName: $(WEGRAM_BUNDLE_ID)
+            CFBundleTypeRole: Editor
+            CFBundleURLSchemes:
+              - tg
+              - wegram
+    entitlements:
+      path: Wegram/Wegram.entitlements
+      properties:
+        aps-environment: development
+        com.apple.developer.usernotifications.communication: true
+        com.apple.security.application-groups:
+          - $(WEGRAM_APP_GROUP)
+    sources:
+      - path: Wegram
+        excludes:
+          - .git
+          - .git/**
+          - build
+          - build/**
+      - path: LICENSE-SwiftUI-WeChat.txt
+        buildPhase: resources
+      - path: LICENSE-WeUI.txt
+        buildPhase: resources
+      - path: LICENSE
+        buildPhase: resources
+      - path: Vendor/VideoStickerDecoder/LICENSE-FFmpeg.txt
+        buildPhase: resources
+      - path: Vendor/VideoStickerDecoder/LICENSE-libvpx.txt
+        buildPhase: resources
+      - path: Vendor/VideoStickerDecoder/PATENTS-libvpx.txt
+        buildPhase: resources
+      - path: Vendor/OpusBinding/LICENSE-opus.txt
+        buildPhase: resources
+    dependencies:
+      - target: WegramNotificationService
+        embed: true
+      - framework: Vendor/TgVoipDynamic/TgVoipFramework.xcframework
+        embed: true
+      - framework: Vendor/VideoStickerDecoder/VideoStickerDecoder.xcframework
+        embed: false
+      - framework: Vendor/OpusBinding/OpusBinding.xcframework
+        embed: false
+      - package: RLottieKit
+        product: RLottieKit
+      - package: TDLibFramework
+        product: TDLibFramework
+      - package: RecaptchaEnterprise
+        product: RecaptchaEnterprise
+    postBuildScripts:
+      - name: Collect Framework dSYMs
+        script: 'bash "$SRCROOT/Scripts/add-archive-dsyms.sh" --build'
+        basedOnDependencyAnalysis: false
+        runOnlyWhenInstalling: true
+        inputFiles:
+          - "$(SRCROOT)/Scripts/add-archive-dsyms.sh"
+          - "$(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)"
+    settings:
+      base:
+        # The archive phase writes vendor symbols into Xcode's dSYM staging folder.
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        PRODUCT_BUNDLE_IDENTIFIER: $(WEGRAM_BUNDLE_ID)
+        TARGETED_DEVICE_FAMILY: "1,2"
+        "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
+        OTHER_LDFLAGS: "$(inherited) -ObjC"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchStoryboardName: LaunchScreen
+        INFOPLIST_KEY_UIRequiresFullScreen: NO
+        INFOPLIST_KEY_CFBundleDisplayName: Wegram
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "用于录制语音消息和进行语音、视频通话"
+        INFOPLIST_KEY_NSFaceIDUsageDescription: "用于你已允许的小程序通过面容 ID 验证身份，保护其保存在本机的凭据"
+        INFOPLIST_KEY_NSMotionUsageDescription: "用于你正在使用的小程序读取设备加速度、旋转速度和方向，实现体感交互"
+        INFOPLIST_KEY_NSCameraUsageDescription: "用于拍摄照片和视频、视频通话，以及在小程序扫码时识别二维码"
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "用于在媒体选择器中浏览相册、选择和编辑要发送的照片与视频"
+        INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "用于把聊天中的图片和视频保存到系统相册"
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "用于在聊天中发送你的当前位置"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+    scheme:
+      testTargets:
+        - WegramTests
+        - WegramUITests
+  WegramTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: WegramTests
+    dependencies:
+      - target: Wegram
+      - framework: Vendor/TgVoipDynamic/TgVoipFramework.xcframework
+        embed: false
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: $(WEGRAM_BUNDLE_ID).tests
+  WegramUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: WegramUITests
+    dependencies:
+      - target: Wegram
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: $(WEGRAM_BUNDLE_ID).uitests
+        TEST_TARGET_NAME: Wegram
+  WegramShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ShareExtension
+    info:
+      path: ShareExtension/Info.plist
+      properties:
+        WegramAppGroup: "$(WEGRAM_APP_GROUP)"
+        CFBundleDisplayName: 发送到 Wegram
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsImageWithMaxCount: 10
+              NSExtensionActivationSupportsFileWithMaxCount: 5
+              NSExtensionActivationSupportsText: true
+              NSExtensionActivationSupportsWebPageWithMaxCount: 1
+    entitlements:
+      path: ShareExtension/ShareExtension.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - $(WEGRAM_APP_GROUP)
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: $(WEGRAM_BUNDLE_ID).share
+        SKIP_INSTALL: YES
+  WegramNotificationService:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: NotificationService
+      - path: Wegram/NotificationAvatars.swift
+      - path: Wegram/SystemNotifications.swift
+      - path: Wegram/NotificationMedia.swift
+    info:
+      path: NotificationService/Info.plist
+      properties:
+        WegramAppGroup: "$(WEGRAM_APP_GROUP)"
+        CFBundleDisplayName: Wegram 通知
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.usernotifications.service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).NotificationService
+    entitlements:
+      path: NotificationService/NotificationService.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - $(WEGRAM_APP_GROUP)
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: $(WEGRAM_BUNDLE_ID).notification-service
+        SKIP_INSTALL: YES
+        CODE_SIGN_STYLE: Automatic
